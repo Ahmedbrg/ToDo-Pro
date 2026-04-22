@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="To-Do App Pro - Application de gestion de tâches avancée avec priorités, deadlines et filtres dynamiques">
+    <title>To-Do App Pro | Gestionnaire de Tâches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===== ANIMATED BACKGROUND ===== -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- ===== MAIN APP CONTAINER ===== -->
+    <div class="app-container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon"></span>
+                    <h1>ToDo <span class="highlight">Pro</span></h1>
+                </div>
+                <p class="subtitle">Organisez. Priorisez. Accomplissez.</p>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle" title="Changer le thème">
+                    <span class="theme-icon sun">☀️</span>
+                    <span class="theme-icon moon">🌙</span>
+                    <div class="toggle-slider"></div>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== STATS BAR ===== -->
+        <section class="stats-bar" id="statsBar">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statTotal">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statActive">0</span>
+                    <span class="stat-label">En cours</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statCompleted">0</span>
+                    <span class="stat-label">Terminées</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statOverdue">0</span>
+                    <span class="stat-label">En retard</span>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </section>
+
+        <!-- ===== INPUT SECTION ===== -->
+        <section class="input-section">
+            <form class="task-form" id="taskForm">
+                <div class="form-row main-row">
+                    <div class="input-wrapper">
+                        <span class="input-icon">✏️</span>
+                        <input type="text" id="taskInput" class="task-input" placeholder="Ajouter une nouvelle tâche..."
+                            autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="btn-add" id="btnAdd">
+                        <span class="btn-icon">+</span>
+                        <span class="btn-text">Ajouter</span>
+                    </button>
+                </div>
+                <div class="form-row details-row">
+                    <div class="form-group">
+                        <label for="taskPriority">
+                            <span class="label-icon">🎯</span> Priorité
+                        </label>
+                        <select id="taskPriority" class="select-input">
+                            <option value="low">🟢 Basse</option>
+                            <option value="medium" selected>🟡 Moyenne</option>
+                            <option value="high">🔴 Haute</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDeadline">
+                            <span class="label-icon">📅</span> Deadline
+                        </label>
+                        <input type="date" id="taskDeadline" class="date-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskCategory">
+                            <span class="label-icon">🏷️</span> Catégorie
+                        </label>
+                        <select id="taskCategory" class="select-input">
+                            <option value="general">📁 Général</option>
+                            <option value="travail">💼 Travail</option>
+                            <option value="etudes">📚 Études</option>
+                            <option value="personnel">👤 Personnel</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===== FILTERS ===== -->
+        <section class="filters-section">
+            <div class="filter-group status-filters">
+                <button class="filter-btn active" data-filter="all" id="filterAll">
+                    Toutes <span class="filter-count" id="countAll">0</span>
+                </button>
+                <button class="filter-btn" data-filter="active" id="filterActive">
+                    En cours <span class="filter-count" id="countActive">0</span>
+                </button>
+                <button class="filter-btn" data-filter="completed" id="filterCompleted">
+                    Terminées <span class="filter-count" id="countCompleted">0</span>
+                </button>
+                <button class="filter-btn" data-filter="overdue" id="filterOverdue">
+                    En retard <span class="filter-count" id="countOverdue">0</span>
+                </button>
+            </div>
+            <div class="filter-group priority-filters">
+                <button class="filter-btn priority-filter" data-priority="all" id="filterPriorityAll">
+                    Toutes priorités
+                </button>
+                <button class="filter-btn priority-filter high" data-priority="high" id="filterPriorityHigh">
+                    🔴 Haute
+                </button>
+                <button class="filter-btn priority-filter medium" data-priority="medium" id="filterPriorityMedium">
+                    🟡 Moyenne
+                </button>
+                <button class="filter-btn priority-filter low" data-priority="low" id="filterPriorityLow">
+                    🟢 Basse
+                </button>
+            </div>
+            <div class="filter-group search-sort">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Rechercher une tâche...">
+                </div>
+                <select id="sortSelect" class="sort-select">
+                    <option value="newest">📅 Plus récentes</option>
+                    <option value="oldest">📅 Plus anciennes</option>
+                    <option value="priority">🎯 Par priorité</option>
+                    <option value="deadline">⏰ Par deadline</option>
+                    <option value="alpha">🔤 Alphabétique</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- ===== TASK LIST ===== -->
+        <section class="tasks-section">
+            <div class="task-list" id="taskList">
+                <!-- Tasks are rendered here dynamically -->
+            </div>
+            <div class="empty-state" id="emptyState">
+                <div class="empty-illustration">📝</div>
+                <h3>Aucune tâche pour le moment</h3>
+                <p>Commencez par ajouter votre première tâche ci-dessus !</p>
+            </div>
+        </section>
+
+        <!-- ===== BULK ACTIONS ===== -->
+        <section class="bulk-actions" id="bulkActions">
+            <button class="btn-bulk btn-clear-completed" id="btnClearCompleted">
+                🗑️ Supprimer terminées
+            </button>
+            <button class="btn-bulk btn-complete-all" id="btnCompleteAll">
+                ✅ Tout terminer
+            </button>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="app-footer">
+            <p>ToDo Pro &copy; 2026 — Projet Universitaire</p>
+        </footer>
+    </div>
+
+    <!-- ===== EDIT MODAL ===== -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>✏️ Modifier la tâche</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editTaskText">Tâche</label>
+                    <input type="text" id="editTaskText" class="task-input">
+                </div>
+                <div class="form-group">
+                    <label for="editTaskPriority">Priorité</label>
+                    <select id="editTaskPriority" class="select-input">
+                        <option value="low">🟢 Basse</option>
+                        <option value="medium">🟡 Moyenne</option>
+                        <option value="high">🔴 Haute</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskDeadline">Deadline</label>
+                    <input type="date" id="editTaskDeadline" class="date-input">
+                </div>
+                <div class="form-group">
+                    <label for="editTaskCategory">Catégorie</label>
+                    <select id="editTaskCategory" class="select-input">
+                        <option value="general">📁 Général</option>
+                        <option value="travail">💼 Travail</option>
+                        <option value="etudes">📚 Études</option>
+                        <option value="personnel">👤 Personnel</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="btnCancelEdit">Annuler</button>
+                <button class="btn-save" id="btnSaveEdit">💾 Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATIONS ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
